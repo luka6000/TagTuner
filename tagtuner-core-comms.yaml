@@ -36,7 +36,7 @@ script:
       artist: string
       playlist: string
     mode: queued
-    max_runs: 3
+    max_runs: 32
     then:
       - event.trigger:
           id: tagtuner_action
@@ -50,6 +50,8 @@ script:
             uri: !lambda return uri;
             artist: !lambda return artist;
             playlist: !lambda return playlist;
+      # Pace bursts of actions so the API connection can drain its TCP buffer.
+      - delay: 20ms
 
 event:
   - platform: template
