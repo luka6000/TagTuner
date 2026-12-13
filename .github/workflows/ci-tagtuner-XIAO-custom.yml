@@ -1,0 +1,26 @@
+name: CI XIAO
+
+on:
+  pull_request:
+    paths:
+      - 'tagtuner-XIAO-custom.yaml'
+      - 'tagtuner-XIAO-custom.factory.yaml'
+      - '.github/workflows/ci-tagtuner-XIAO-custom.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Building tagtuner-XIAO-custom / stable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+      - name: ESPHome stable Factory
+        uses: esphome/build-action@main
+        with:
+          yaml-file: tagtuner-XIAO-custom.factory.yaml
+          version: stable

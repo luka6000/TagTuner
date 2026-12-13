@@ -1,0 +1,26 @@
+name: CI HA Voice PE
+
+on:
+  pull_request:
+    paths:
+      - 'tagtuner-on-ha-voice-pe.yaml'
+      - 'tagtuner-on-ha-voice-pe.factory.yaml'
+      - '.github/workflows/ci-tagtuner-on-ha-voice-pe.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Building tagtuner-on-ha-voice-pe / stable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+      - name: ESPHome stable Factory
+        uses: esphome/build-action@main
+        with:
+          yaml-file: tagtuner-on-ha-voice-pe.factory.yaml
+          version: stable

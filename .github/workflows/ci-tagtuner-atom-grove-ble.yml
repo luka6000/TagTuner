@@ -1,0 +1,26 @@
+name: CI Atom
+
+on:
+  pull_request:
+    paths:
+      - 'tagtuner-atom-grove-ble.yaml'
+      - 'tagtuner-atom-grove-ble.factory.yaml'
+      - '.github/workflows/ci-tagtuner-atom-grove-ble.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Building tagtuner-atom-grove-ble / stable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+      - name: ESPHome stable Factory
+        uses: esphome/build-action@main
+        with:
+          yaml-file: tagtuner-atom-grove-ble.factory.yaml
+          version: stable
