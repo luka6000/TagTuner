@@ -73,6 +73,8 @@ binary_sensor:
       mode:
         input: true
         pullup: true
+    filters:
+      - delayed_on_off: 20ms
     on_multi_click:
     - timing:
         - ON for at most 1s
