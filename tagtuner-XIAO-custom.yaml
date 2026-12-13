@@ -142,6 +142,12 @@ binary_sensor:
 
 output:
   - platform: gpio
+    id: rf_switch_enable
+    pin: GPIO3
+  - platform: gpio
+    id: rf_antenna_select
+    pin: GPIO14
+  - platform: gpio
     pin: 15
     inverted: true
     id: led1_gpio
