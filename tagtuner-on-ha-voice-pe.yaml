@@ -200,6 +200,8 @@ binary_sensor:
     pin:
       number: GPIO0
       inverted: true
+    filters:
+      - delayed_on_off: 20ms
     on_press:
       - script.execute: control_leds
     on_release:
