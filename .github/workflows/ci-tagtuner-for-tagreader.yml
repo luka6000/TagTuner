@@ -1,0 +1,27 @@
+name: CI TagReader
+
+on:
+  pull_request:
+    paths:
+      - 'tagtuner-for-tagreader.yaml'
+      - 'tagtuner-for-tagreader.factory.yaml'
+      - 'tagtuner-for-tagreader-light.yaml'
+      - '.github/workflows/ci-tagtuner-for-tagreader.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Building tagtuner-for-tagreader / stable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+      - name: ESPHome stable Factory
+        uses: esphome/build-action@main
+        with:
+          yaml-file: tagtuner-for-tagreader.factory.yaml
+          version: stable

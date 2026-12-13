@@ -1,4 +1,4 @@
-name: CI
+name: CI (common)
 
 on:
   push:
@@ -6,7 +6,9 @@ on:
       - '.github/workflows/ci.yml'
   pull_request:
     paths:
-      - '*.yaml'
+      - 'tagtuner-core-*.yaml'
+      - 'tagtuner-project.yaml'
+      - '.github/workflows/ci.yml'
   schedule:
     - cron: '0 9 1,11,21 * *'
 

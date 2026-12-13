@@ -1,0 +1,26 @@
+name: CI D1
+
+on:
+  pull_request:
+    paths:
+      - 'tagtuner-D1-custom1.yaml'
+      - 'tagtuner-D1-custom1.factory.yaml'
+      - '.github/workflows/ci-tagtuner-D1-custom1.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Building tagtuner-D1-custom1 / stable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+      - name: ESPHome stable Factory
+        uses: esphome/build-action@main
+        with:
+          yaml-file: tagtuner-D1-custom1.factory.yaml
+          version: stable
