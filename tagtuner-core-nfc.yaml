@@ -243,9 +243,9 @@ pn532_i2c:
         id: status
         state: !lambda 'return "Tag "+x;'
     - lambda: |-
-        id(playlist)="";
-        id(artist)="";
-        id(uri)="";
+        id(playlist)=" ";
+        id(artist)=" ";
+        id(uri)=" ";
         if (tag.has_ndef_message()) {
           for (auto &record : tag.get_ndef_message()->get_records() ) {
             std::string payload = record->get_payload();
@@ -268,7 +268,7 @@ pn532_i2c:
         }
     - if:
         condition:
-          lambda: 'return id(uri) == "" ;'
+          lambda: 'return id(uri) == " " ;'
         then:
           - text_sensor.template.publish:
               id: status
