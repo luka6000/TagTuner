@@ -51,8 +51,8 @@ script:
       - text.set:
           id: playlist_uri
           value: !lambda |-
-            ESP_LOGD("tagtuner", "URI NDEF");
             return id(uri);
+      - delay: 10ms
 
 text:
   - platform: template
