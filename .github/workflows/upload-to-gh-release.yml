@@ -18,6 +18,7 @@ jobs:
       - name: Download Artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          name: tagtuner-firmware
           path: files
 
       - name: Tree
@@ -25,22 +26,17 @@ jobs:
           tree
 
       - name: Copy files to output
+        env:
+          VERSION: ${{ inputs.version }}
         run: |-
           shopt -s nullglob
           mkdir output
-          version="${{ inputs.version }}"
-          pushd files
-          for device in *; do
-            pushd $device
-            pushd $version
-            cp manifest*.json ../../../output/
-            for bin in *.{bin,elf}; do
-              md5sum $bin | head -c 32 > ../../../output/$bin.md5
-              sha256sum $bin | head -c 64 > "../../../output/$bin.sha256"
-              cp $bin ../../../output/              
-            done
-            popd
-            popd
+          pushd "files/$VERSION"
+          cp manifest*.json ../../output/
+          for bin in *.{bin,elf}; do
+            md5sum "$bin" | head -c 32 > "../../output/$bin.md5"
+            sha256sum "$bin" | head -c 64 > "../../output/$bin.sha256"
+            cp "$bin" ../../output/
           done
           popd
 
