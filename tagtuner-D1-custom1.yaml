@@ -35,10 +35,6 @@ esp32:
   watchdog_timeout: 15s
   framework:
     type: esp-idf
-    sdkconfig_options:
-      CONFIG_PM_ENABLE: 'Y'
-      CONFIG_PM_DFS_INIT_AUTO: 'Y'
-      CONFIG_ESP32_DEFAULT_CPU_FREQ_MHZ_80: 'Y'
 
 # To be able to get logs from the device via serial and api.
 logger:
