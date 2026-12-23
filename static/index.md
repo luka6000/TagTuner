@@ -164,6 +164,15 @@ Use 10mm M2.5 screws (nfc board, volume encoder, front plate).
 - [quick start](https://luka6000.github.io/TagTuner/#installation): use pre-built firmware with [ESP Web Tools](https://esphome.github.io/esp-web-tools/) powered installer [here](https://luka6000.github.io/TagTuner/#installation)
 - [tagtuner-XIAO-custom.yaml](https://github.com/luka6000/TagTuner/blob/main/tagtuner-XIAO-custom.yaml): XIAO ESP32-C6 with HW-040 rotary encoder and button. Bluetooth & BLE proxy, ESP-IDF framework
 
+#### Volume knob resolution (XIAO, D1 mini and Atom)
+
+Turn the knob slowly, one click at a time. Check the **Action** event entity in Home Assistant for one `volumeUp` event per clockwise click and one `volumeDown` per counterclockwise click.
+
+If the count is off, open the TagTuner device in Home Assistant, show disabled entities and enable **Encoder resolution**. The setting appears under **Configuration**. It defaults to `2` and survives reboots.
+
+- If each click sends two events, change `2` to `1`.
+- If only every second click registers, increase the setting from `1` to `2` or from `2` to `4`.
+
 ### Other options
 - [D1 mini](https://github.com/luka6000/TagTuner/blob/main/TagTuner-D1.md): TagTuner Custom1 based on the ESP32 D1 Mini; previously my preferred version but dropped in favor of the XIAO because of the poor quality of available D1 boards
 - [HA Voice PE version](https://github.com/luka6000/TagTuner/blob/main/TagTuner-on-HA-Voice-PE.md): TagTuner on HA Voice PE device
