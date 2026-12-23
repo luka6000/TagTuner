@@ -1,0 +1,20 @@
+select:
+  - platform: template
+    name: "Encoder resolution"
+    id: encoder_resolution
+    entity_category: config
+    disabled_by_default: true
+    optimistic: true
+    restore_value: true
+    options: ["1", "2", "4"]
+    initial_option: "2"
+    on_value:
+      - lambda: |-
+          using namespace esphome::rotary_encoder;
+          // ESPHome restores the selected option by index.
+          static constexpr RotaryEncoderResolution resolutions[] = {
+            ROTARY_ENCODER_1_PULSE_PER_CYCLE,
+            ROTARY_ENCODER_2_PULSES_PER_CYCLE,
+            ROTARY_ENCODER_4_PULSES_PER_CYCLE
+          };
+          id(rotary).set_resolution(resolutions[i]);

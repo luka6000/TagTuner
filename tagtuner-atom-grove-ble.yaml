@@ -5,6 +5,7 @@ packages:
   project: !include tagtuner-project.yaml
   core-nfc: !include tagtuner-core-nfc.yaml
   core-comms: !include tagtuner-core-comms.yaml
+  core-encoder: !include tagtuner-core-encoder.yaml
 
 # These substitutions allow the end user to override certain values
 substitutions:
